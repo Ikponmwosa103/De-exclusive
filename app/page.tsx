@@ -641,63 +641,45 @@ export default function HomePage() {
       </section>
 
       
-      {/* Joggers Section */}
-      <section className="section products-section" id="joggers">
-        <motion.div
-          className="section-header"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={staggerContainer}
-        >
-          <motion.p className="section-tag" variants={fadeInUp}>
-            Lounge & Athleisure
-          </motion.p>
-          <motion.h2 className="section-title" variants={fadeInUp}>
-            Premium Joggers
-          </motion.h2>
-          <motion.div className="section-line" variants={fadeInUp} />
-          <motion.p
-            variants={fadeInUp}
-            style={{ maxWidth: 520, margin: "16px auto 0", color: "var(--gray)", fontSize: "0.95rem", lineHeight: 1.6 }}
-          >
+      {/* Joggers Section — static rendering keeps it visible even if scroll animations fail */}
+      <section className="section products-section joggers-section" id="joggers">
+        <div className="section-header">
+          <p className="section-tag">Lounge &amp; Athleisure</p>
+          <h2 className="section-title">Premium Joggers</h2>
+          <div className="section-line" />
+          <p className="joggers-description">
             Soft, refined joggers designed for all-day comfort without compromising style.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
-        <motion.div
-          className="products-grid"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={staggerContainer}
-        >
+        <div className="products-grid joggers-grid">
           {JOGGERS.map((product, idx) => (
-            <motion.div
-              key={`jogger-${idx}`}
-              className="product-card"
-              variants={fadeInUp}
-              whileHover={reduceMotion ? undefined : { y: -4 }}
-              transition={{ duration: 0.25 }}
-            >
+            <div className="product-card jogger-product-card" key={`jogger-${idx}`}>
               <div className="product-image-wrapper">
-                <img className="product-img" src={product.img} alt={product.name} loading="lazy" decoding="async" />
+                <img
+                  className="product-img"
+                  src={product.img}
+                  alt={product.name}
+                  loading="lazy"
+                  decoding="async"
+                />
                 {product.badge && <span className="product-badge">{product.badge}</span>}
                 <div className="product-actions">
                   <button
                     className="product-action-btn"
                     onClick={() => toggleWishlist(100 + idx)}
-                    aria-label="Wishlist"
+                    aria-label={wishlist.has(100 + idx) ? "Remove from wishlist" : "Add to wishlist"}
+                    type="button"
                   >
                     <i
                       className={wishlist.has(100 + idx) ? "fas fa-heart" : "far fa-heart"}
                       style={wishlist.has(100 + idx) ? { color: "#e63946" } : undefined}
                     />
                   </button>
-                  <button className="product-action-btn" aria-label="Add to bag">
+                  <button className="product-action-btn" aria-label="Add to bag" type="button">
                     <i className="fas fa-shopping-bag" />
                   </button>
-                  <button className="product-action-btn" aria-label="Quick view">
+                  <button className="product-action-btn" aria-label="Quick view" type="button">
                     <i className="far fa-eye" />
                   </button>
                 </div>
@@ -710,9 +692,9 @@ export default function HomePage() {
                   {product.original && <span className="original">{product.original}</span>}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* Lookbook teaser */}
