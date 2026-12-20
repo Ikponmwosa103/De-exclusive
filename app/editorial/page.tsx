@@ -23,7 +23,6 @@ export default function EditorialPage() {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      delete (window as any).toggleMenu;
       document.body.style.overflow = "";
     };
   }, []);
