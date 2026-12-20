@@ -46,7 +46,7 @@ export default function EditorialPage() {
 
   return (
     <>
-<!-- Navigation -->
+{/* Navigation */}
 <div className="nav-wrapper" id="navWrapper">
         <nav>
             <div className="hamburger" id="hamburger" onClick={() => (window as any).toggleMenu()}>
@@ -54,10 +54,10 @@ export default function EditorialPage() {
             </div>
             <div className="nav-left">
                 <a href="/">Home</a>
-                <a href="/#women" className="collections-link">Collections</a>   <!-- This is the key fix -->
+                <a href="/#women" className="collections-link">Collections</a>   {/* This is the key fix */}
                 <a href="/#women" className="collections-link">Men</a>
                 <a href="/#women" className="collections-link">Accessories</a>
-                <a href="/#women" className="collections-link" className="active">Editorial</a>
+                <a href="/#women" className="collections-link active">Editorial</a>
             </div>
             <div className="logo">
                 <a href="/" className="logo-main">DE EXCLUSIVE</a>
@@ -68,7 +68,7 @@ export default function EditorialPage() {
         </nav>
     </div>
 
-    <!-- Mobile Menu -->
+    {/* Mobile Menu */}
     <div className="mobile-menu-overlay" id="menuOverlay" onClick={() => (window as any).toggleMenu()}></div>
     <div className="mobile-menu" id="mobileMenu">
         <a href="/" onClick={() => (window as any).toggleMenu()}>Home</a>
@@ -80,7 +80,7 @@ export default function EditorialPage() {
         <a href="#" onClick={() => (window as any).toggleMenu()}>Contact</a>
     </div>
 
-  <!-- HERO SECTION -->
+  {/* HERO SECTION */}
   <section id="hero" className="hero">
     <div style={{position: "relative", zIndex: "10", maxWidth: "1000px", padding: "0 24px"}}>
         <i><h1 style={{fontFamily: "'Inter', sans-serif", fontSize: "140px", lineHeight: "0.85", letterSpacing: "-8px", color: "white", marginBottom: "20px", fontWeight: "500"}}>
@@ -96,7 +96,7 @@ export default function EditorialPage() {
     </div>
   </section>
 
-  <!-- INTRODUCTION / STORY -->
+  {/* INTRODUCTION / STORY */}
 <section id="story" className="section">
   <div style={{maxWidth: "1280px", margin: "0 auto", padding: "0 32px"}}>
     
@@ -115,7 +115,7 @@ export default function EditorialPage() {
           For nearly a century, DE EXCLUSIVE has embodied the art of detail and timeless elegance. Every piece is crafted as a statement of refinement, blending tradition with modern design.
         </p>
 
-        <!-- Quote -->
+        {/* Quote */}
         <div style={{marginTop: "35px", fontSize: "18px", fontStyle: "italic", color: "#1f1f1f", lineHeight: "1.6"}}>
           “Style is a way to say who you are without speaking.”
         </div>
@@ -137,7 +137,7 @@ export default function EditorialPage() {
   </div>
 </section>
 
-  <!-- FEATURED COLLECTIONS -->
+  {/* FEATURED COLLECTIONS */}
 <section id="story" className="section">
   <div style={{maxWidth: "1300px", margin: "0 auto", padding: "0 32px"}}>
     
@@ -152,16 +152,16 @@ export default function EditorialPage() {
         </h3>
       </div>
 
-      <!-- <a href="#women" onClick="scrollToSection('women')" 
+      {/* <a href="#women" onClick={() => document.getElementById("women")?.scrollIntoView({ behavior: "smooth" })} 
         style={{display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", letterSpacing: "2px", borderBottom: "1px solid #1A1A1A", paddingBottom: "6px", textDecoration: "none", color: "black"}}>
         VIEW ALL COLLECTIONS →
-      </a> -->
+      </a> */}
 
     </div>
 
     <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "36px"}}>
       
-      <div className="card-hover" onClick="scrollToSection('women')" 
+      <div className="card-hover" onClick={() => document.getElementById("women")?.scrollIntoView({ behavior: "smooth" })} 
         style={{cursor: "pointer", position: "relative", overflow: "hidden", borderRadius: "8px"}}>
         
         <img src="https://images.unsplash.com/photo-1739169585907-f1dc3b9dd0b9" 
@@ -174,7 +174,7 @@ export default function EditorialPage() {
         </div>
       </div>
 
-      <div className="card-hover" onClick="scrollToSection('men')" 
+      <div className="card-hover" onClick={() => document.getElementById("men")?.scrollIntoView({ behavior: "smooth" })} 
         style={{cursor: "pointer", position: "relative", overflow: "hidden", borderRadius: "8px"}}>
         
         <img src="https://images.pexels.com/photos/1055691/pexels-photo-1055691.jpeg?auto=compress&cs=tinysrgb&w=800" 
@@ -187,7 +187,7 @@ export default function EditorialPage() {
         </div>
       </div>
 
-      <div className="card-hover" onClick="scrollToSection('bags')" 
+      <div className="card-hover" onClick={() => document.getElementById("bags")?.scrollIntoView({ behavior: "smooth" })} 
         style={{cursor: "pointer", position: "relative", overflow: "hidden", borderRadius: "8px"}}>
         
         <img src="https://images.pexels.com/photos/1366927/pexels-photo-1366927.jpeg?auto=compress&cs=tinysrgb&w=800" 
@@ -204,7 +204,7 @@ export default function EditorialPage() {
   </div>
 </section>
 
-  <!-- NEW ARRIVALS SECTION (product grid) -->
+  {/* NEW ARRIVALS SECTION (product grid) */}
 <section id="story" className="section">
   <div style={{maxWidth: "1300px", margin: "0 auto", padding: "0 32px"}}>
     
@@ -299,7 +299,7 @@ export default function EditorialPage() {
   </div>
 </section>
 
-  <!-- LOOKBOOK HORIZONTAL -->
+  {/* LOOKBOOK HORIZONTAL */}
 <section id="story" className="section">
   <div style={{maxWidth: "1300px", margin: "0 auto", padding: "0 32px 40px"}}>
     <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap"}}>
@@ -338,7 +338,7 @@ export default function EditorialPage() {
   </div>
 </section>
 
-<!-- WOMEN + MEN + BAGS -->
+{/* WOMEN + MEN + BAGS */}
 <section id="story" className="section">
   <div style={{maxWidth: "1280px", margin: "0 auto", padding: "0 32px", textAlign: "center"}}>
     <span className="gold" style={{letterSpacing: "2px"}}>Women</span>
@@ -387,7 +387,7 @@ export default function EditorialPage() {
   </div>
 </section>
 
-<!-- LIMITED DROP -->
+{/* LIMITED DROP */}
 <section id="story" className="section">
     <div style={{maxWidth: "850px", margin: "0 auto", padding: "0 24px"}}>
     
@@ -401,7 +401,7 @@ export default function EditorialPage() {
       Exclusive hand-embroidered collection, available for 72 hours. Each piece is numbered.
     </p>
 
-    <button onClick="alert('Your reservation has been recorded. A Vespera advisor will contact you.')" 
+    <button onClick={() => window.alert("Your reservation has been recorded. A Vespera advisor will contact you.")} 
       style={{background: "#C9A96E", color: "#0A0A0A", padding: "18px 64px", fontSize: "13px", letterSpacing: "3px", border: "none", fontWeight: "600", cursor: "pointer", transition: "0.3s"}}>
       RESERVE NOW
     </button>
@@ -409,7 +409,7 @@ export default function EditorialPage() {
     <p style={{marginTop: "40px", fontSize: "12px", opacity: "0.6"}}>Worldwide shipping included • Certificate of authenticity</p>
   </div>
 </section>
- <!-- FOOTER -->
+ {/* FOOTER */}
       <footer>
         <div className="footer-grid">
             <div className="footer-brand">
