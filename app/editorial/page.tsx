@@ -4,44 +4,28 @@ import { useEffect } from "react";
 
 export default function EditorialPage() {
   useEffect(() => {
-    (window as any).toggleMenu = function () {
-      const menu = document.getElementById("mobileMenu");
-      const overlay = document.getElementById("menuOverlay");
-      const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("mobileMenu");
+    const overlay = document.getElementById("menuOverlay");
+    const hamburger = document.getElementById("hamburger");
+    const toggleMenu = () => {
       menu?.classList.toggle("open");
       overlay?.classList.toggle("open");
       hamburger?.classList.toggle("active");
       document.body.style.overflow = menu?.classList.contains("open") ? "hidden" : "";
     };
+    (window as any).toggleMenu = toggleMenu;
 
     const navWrapper = document.getElementById("navWrapper");
     const handleScroll = () => {
-      if (window.scrollY > 50) navWrapper?.classList.add("scrolled");
-      else navWrapper?.classList.remove("scrolled");
+      navWrapper?.classList.toggle("scrolled", window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
 
-    const toggleBtn = document.getElementById("themeToggle");
-    if (toggleBtn) {
-      if (localStorage.getItem("theme") === "dark") {
-        document.body.classList.add("dark-mode");
-        toggleBtn.textContent = "☀️";
-      } else {
-        toggleBtn.textContent = "🌙";
-      }
-      toggleBtn.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
-        if (document.body.classList.contains("dark-mode")) {
-          localStorage.setItem("theme", "dark");
-          toggleBtn.textContent = "☀️";
-        } else {
-          localStorage.setItem("theme", "light");
-          toggleBtn.textContent = "🌙";
-        }
-      });
-    }
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      delete (window as any).toggleMenu;
+      document.body.style.overflow = "";
+    };
   }, []);
 
   return (
