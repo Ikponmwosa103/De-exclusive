@@ -698,7 +698,7 @@ export default function HomePage() {
                 <h3 className="product-name">{product.name}</h3>
                 <p className="product-price">
                   {product.price}
-                  {product.original && <span className="original">{product.original}</span>}
+                  
                 </p>
               </div>
             </div>
