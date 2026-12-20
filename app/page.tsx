@@ -67,7 +67,16 @@ const TESTIMONIALS = [
   },
 ];
 
-const PRODUCTS = [
+type Product = {
+  img: string;
+  brand: string;
+  name: string;
+  price: string;
+  badge?: string;
+  original?: string;
+};
+
+const PRODUCTS: Product[] = [
   {
     img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=70",
     brand: "DE Exclusive",
@@ -689,7 +698,7 @@ export default function HomePage() {
                 <h3 className="product-name">{product.name}</h3>
                 <p className="product-price">
                   {product.price}
-                  {product.original && <span className="original">{product.original}</span>}
+                  
                 </p>
               </div>
             </div>
