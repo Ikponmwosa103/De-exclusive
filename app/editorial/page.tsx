@@ -1,27 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-
 export default function EditorialPage() {
-  useEffect(() => {
-    const menu = document.getElementById("mobileMenu");
-    const overlay = document.getElementById("menuOverlay");
-    const hamburger = document.getElementById("hamburger");
-    const toggleMenu = () => {
-      menu?.classList.toggle("open");
-      overlay?.classList.toggle("open");
-      hamburger?.classList.toggle("active");
-      document.body.style.overflow = menu?.classList.contains("open") ? "hidden" : "";
-    };
-    (window as any).toggleMenu = toggleMenu;
-
-    const navWrapper = document.getElementById("navWrapper");
-    const handleScroll = () => {
-      navWrapper?.classList.toggle("scrolled", window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
+  return () => {
       window.removeEventListener("scroll", handleScroll);
       document.body.style.overflow = "";
     };
