@@ -442,9 +442,8 @@ export default function EditorialPage() {
                 <a href="#">Edo state, Nigeria</a>
             </div>
         </div>
+      </footer>
 
-
-  
     </>
   );
 }
