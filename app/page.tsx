@@ -204,6 +204,7 @@ const scaleIn = {
 export default function HomePage() {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuTouchStartX = useRef<number | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isDark, setIsDark] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -412,6 +413,17 @@ export default function HomePage() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 300 }}
+              onTouchStart={(event) => {
+                menuTouchStartX.current = event.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(event) => {
+                const startX = menuTouchStartX.current;
+                const endX = event.changedTouches[0]?.clientX;
+                menuTouchStartX.current = null;
+                if (startX !== null && endX !== undefined && endX - startX > 70) {
+                  setMenuOpen(false);
+                }
+              }}
             >
               <a href="#women" className="collections-link" onClick={() => setMenuOpen(false)}>
                 Collections

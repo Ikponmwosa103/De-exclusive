@@ -3811,3 +3811,23 @@ section, main, header, footer, nav, article, aside,
   .footer-col { width:100%; }
   .back-to-top { right:9px !important; bottom:10px !important; width:38px !important; height:38px !important; }
 }
+
+
+/* Mobile navigation finish: translucent header, gold wordmark, white menu icon. */
+@media (max-width: 768px) {
+  .nav-wrapper,
+  .nav-wrapper.scrolled {
+    background: rgba(17, 17, 17, 0.58) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .logo-main,
+  .logo-sub {
+    color: var(--gold) !important;
+  }
+
+  .hamburger span {
+    background: #fff !important;
+  }
+}
